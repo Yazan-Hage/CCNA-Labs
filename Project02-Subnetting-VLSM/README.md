@@ -13,7 +13,7 @@ This lab designs and implements an efficient **Variable Length Subnet Masking (V
 
 ## Topology
 
-![Network Topology](topology.png)
+![Network Topology](topoloogy.png)
 
 **Devices:**
 - 3 × Cisco ISR4331 Routers (`R1`, `R2`, `R3`) — equipped with `GLC-TE` SFP modules to enable `GigabitEthernet0/0/2`
@@ -99,7 +99,7 @@ This lab designs and implements an efficient **Variable Length Subnet Masking (V
 | File | Description |
 |---|---|
 | [`vlsm.pkt`](vlsm.pkt) | Cisco Packet Tracer lab file |
-| [`topology.png`](topology.png) | Full network topology diagram |
+| [`topology.png`](topoloogy.png) | Full network topology diagram |
 | [`verify-r1-wan.png`](verify-r1-wan.png) | R1 interface status and WAN1/WAN3 ping results |
 | [`verify-r2-wan.png`](verify-r2-wan.png) | R2 interface status and WAN2 ping results |
 | [`verify-pc-ping.png`](verify-pc-ping.png) | End-device ping to default gateway and switch SVI |
