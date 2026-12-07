@@ -34,11 +34,11 @@ access using **SSH v2**.
 | PC1 → R1 / S1 ping |  Success |
 | SSH from PC1 to R1 |  Success |
 
-![Verification](Project01-Basic-Device-Config/1.png)
+![Verification](1.png)
 
 
 
-![Verification](Project01-Basic-Device-Config/2.png)
+![Verification](2.png)
 
 **Useful commands:** `show ip interface brief`, `show running-config`, `show ip ssh`
 
