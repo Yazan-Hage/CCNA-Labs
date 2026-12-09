@@ -14,7 +14,7 @@ A dedicated **Management VLAN (VLAN 99)** with Switch Virtual Interfaces (SVIs) 
 
 ## Topology
 
-![Network Topology](topology.png)
+![Network Topology](screenshots/topology.png)
 
 **Design Highlights:**
 - **Distribution Layer (`DSW1`):** Aggregates uplink trunks from both access switches (`S1`, `S2`) and connects to `R1` over a 1 Gbps GigabitEthernet trunk.
