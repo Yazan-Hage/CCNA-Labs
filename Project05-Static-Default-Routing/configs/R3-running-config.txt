@@ -1,0 +1,89 @@
+version 16.6.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R3
+!
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ description Branch 2 LAN
+ ip address 192.168.3.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ description WAN2 to R1 (HQ)
+ ip address 192.168.0.6 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ description WAN3 to R2 (Branch 1)
+ ip address 192.168.0.10 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 192.168.0.5 
+ip route 0.0.0.0 0.0.0.0 192.168.0.9 5
+ip route 192.168.1.0 255.255.255.0 192.168.0.9 5
+ip route 192.168.2.0 255.255.255.0 192.168.0.5 5
+ip route 192.168.0.0 255.255.255.252 192.168.0.9 5
+ip route 192.168.1.0 255.255.255.0 GigabitEthernet0/0/1 
+ip route 192.168.2.0 255.255.255.0 GigabitEthernet0/0/2 
+ip route 192.168.0.0 255.255.255.252 GigabitEthernet0/0/1 
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^C Authorized Access Only - Branch 2 Router R3 ^C
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
