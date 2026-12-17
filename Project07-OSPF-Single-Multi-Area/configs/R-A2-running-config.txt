@@ -1,0 +1,115 @@
+version 16.6.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R-A2
+!
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description OSPF Router-ID Loopback
+ ip address 5.5.5.5 255.255.255.255
+!
+interface Loopback1
+ description Area 2 Dept B (Summarizable)
+ ip address 172.16.5.1 255.255.255.0
+ ip ospf network point-to-point
+ ip ospf priority 1
+!
+interface Loopback2
+ description Area 2 Dept C (Summarizable)
+ ip address 172.16.6.1 255.255.255.0
+ ip ospf network point-to-point
+ ip ospf priority 1
+!
+interface Loopback3
+ description Area 2 Dept D (Summarizable)
+ ip address 172.16.7.1 255.255.255.0
+ ip ospf network point-to-point
+ ip ospf priority 1
+!
+interface GigabitEthernet0/0/0
+ description Area 2 Transit P2P to ABR-2
+ ip address 10.2.0.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ description Area 2 LAN1 (S-A2) - Passive
+ ip address 172.16.4.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 10
+ router-id 5.5.5.5
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/0/0
+ auto-cost reference-bandwidth 10000
+ network 5.5.5.5 0.0.0.0 area 2
+ network 10.2.0.0 0.0.0.3 area 2
+ network 172.16.4.0 0.0.3.255 area 2
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^C Authorized Access Only - Area 2 Internal Router R-A2 ^C
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

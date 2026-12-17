@@ -1,0 +1,121 @@
+version 16.6.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname Edge-R1
+!
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description OSPF Router-ID Loopback
+ ip address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ description Area 0 Primary Broadcast Segment (BB-SW)
+ ip address 10.0.0.1 255.255.255.248
+ ip ospf message-digest-key 1 md5 OSPF_BB_KEY
+ ip ospf priority 200
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ description Area 0 Backup WAN1 to ABR-1 (Cost 200)
+ ip address 10.0.0.9 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPF_BB_KEY
+ ip ospf network point-to-point
+ ip ospf cost 200
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ description Area 0 Backup WAN2 to ABR-2 (Cost 200)
+ ip address 10.0.0.13 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPF_BB_KEY
+ ip ospf network point-to-point
+ ip ospf cost 200
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface Serial0/1/0
+ description External WAN Uplink to ISP-R (Outside OSPF)
+ ip address 209.165.200.226 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 10
+ router-id 1.1.1.1
+ log-adjacency-changes
+ area 0 authentication message-digest
+ passive-interface default
+ no passive-interface GigabitEthernet0/0/0
+ no passive-interface GigabitEthernet0/0/1
+ no passive-interface GigabitEthernet0/0/2
+ auto-cost reference-bandwidth 10000
+ network 1.1.1.1 0.0.0.0 area 0
+ network 10.0.0.0 0.0.0.7 area 0
+ network 10.0.0.8 0.0.0.3 area 0
+ network 10.0.0.12 0.0.0.3 area 0
+ default-information originate
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 209.165.200.225 
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^C Authorized Access Only - Edge-R1 (ASBR / Area 0 DR) ^C
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

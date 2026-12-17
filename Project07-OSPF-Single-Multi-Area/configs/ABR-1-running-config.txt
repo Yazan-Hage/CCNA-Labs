@@ -1,0 +1,108 @@
+version 16.6.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname ABR-1
+!
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description OSPF Router-ID Loopback
+ ip address 2.2.2.2 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ description Area 0 Primary Broadcast Segment (BB-SW)
+ ip address 10.0.0.2 255.255.255.248
+ ip ospf message-digest-key 1 md5 OSPF_BB_KEY
+ ip ospf priority 150
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ description Area 0 Backup WAN1 to Edge-R1 (Cost 200)
+ ip address 10.0.0.10 255.255.255.252
+ ip ospf message-digest-key 1 md5 OSPF_BB_KEY
+ ip ospf network point-to-point
+ ip ospf cost 200
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ description Area 1 Transit P2P to R-A1
+ ip address 10.1.0.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 10
+ router-id 2.2.2.2
+ log-adjacency-changes
+ area 1 range 172.16.0.0 255.255.252.0
+ area 0 authentication message-digest
+ passive-interface default
+ no passive-interface GigabitEthernet0/0/0
+ no passive-interface GigabitEthernet0/0/1
+ no passive-interface GigabitEthernet0/0/2
+ auto-cost reference-bandwidth 10000
+ network 2.2.2.2 0.0.0.0 area 0
+ network 10.0.0.0 0.0.0.7 area 0
+ network 10.0.0.8 0.0.0.3 area 0
+ network 10.1.0.0 0.0.0.3 area 1
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^C Authorized Access Only - ABR-1 (Area 0/1 & BDR) ^C
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
