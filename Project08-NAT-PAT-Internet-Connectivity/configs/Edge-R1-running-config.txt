@@ -1,0 +1,113 @@
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname Edge-R1
+!
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description OSPF Router-ID
+ ip address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ description WAN Uplink to ISP-R (Gig0/0/0) - NAT Outside
+ ip address 209.165.200.226 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ description Isolated DMZ Gateway (DMZ-SW Gig0/1) - NAT Inside
+ ip address 172.16.50.1 255.255.255.0
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ description OSPF Transit to CORE-SW (Gig0/1) - NAT Inside
+ ip address 10.0.0.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 10
+ router-id 1.1.1.1
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/0/2
+ auto-cost reference-bandwidth 10000
+ network 10.0.0.0 0.0.0.3 area 0
+ network 1.1.1.1 0.0.0.0 area 0
+ network 172.16.50.0 0.0.0.255 area 0
+ default-information originate
+!
+ip nat pool VIP_NAT_POOL 209.165.201.3 209.165.201.4 netmask 255.255.255.248
+ip nat inside source list NAT_PAT_ACL interface GigabitEthernet0/0/0 overload
+ip nat inside source list NAT_VIP_ACL pool VIP_NAT_POOL
+ip nat inside source static 172.16.50.10 209.165.201.1 
+ip nat inside source static tcp 172.16.50.20 80 209.165.201.2 8080 
+ip classless
+ip route 0.0.0.0 0.0.0.0 209.165.200.225 
+ip route 209.165.201.0 255.255.255.248 Null0 
+!
+ip flow-export version 9
+!
+!
+ip access-list standard NAT_VIP_ACL
+ permit 192.168.20.0 0.0.0.255
+ip access-list standard NAT_PAT_ACL
+ permit 192.168.10.0 0.0.0.255
+ permit 192.168.30.0 0.0.0.255
+!
+banner motd ^C Authorized Access Only - Enterprise NAT/PAT Gateway Edge-R1 ^C
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

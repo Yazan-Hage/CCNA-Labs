@@ -1,0 +1,147 @@
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname ISP-SW
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ description Public-DNS-Web Server (203.0.113.10)
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ description External-User PC (203.0.113.100)
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+ description Unused
+ shutdown
+!
+interface FastEthernet0/4
+ description Unused
+ shutdown
+!
+interface FastEthernet0/5
+ description Unused
+ shutdown
+!
+interface FastEthernet0/6
+ description Unused
+ shutdown
+!
+interface FastEthernet0/7
+ description Unused
+ shutdown
+!
+interface FastEthernet0/8
+ description Unused
+ shutdown
+!
+interface FastEthernet0/9
+ description Unused
+ shutdown
+!
+interface FastEthernet0/10
+ description Unused
+ shutdown
+!
+interface FastEthernet0/11
+ description Unused
+ shutdown
+!
+interface FastEthernet0/12
+ description Unused
+ shutdown
+!
+interface FastEthernet0/13
+ description Unused
+ shutdown
+!
+interface FastEthernet0/14
+ description Unused
+ shutdown
+!
+interface FastEthernet0/15
+ description Unused
+ shutdown
+!
+interface FastEthernet0/16
+ description Unused
+ shutdown
+!
+interface FastEthernet0/17
+ description Unused
+ shutdown
+!
+interface FastEthernet0/18
+ description Unused
+ shutdown
+!
+interface FastEthernet0/19
+ description Unused
+ shutdown
+!
+interface FastEthernet0/20
+ description Unused
+ shutdown
+!
+interface FastEthernet0/21
+ description Unused
+ shutdown
+!
+interface FastEthernet0/22
+ description Unused
+ shutdown
+!
+interface FastEthernet0/23
+ description Unused
+ shutdown
+!
+interface FastEthernet0/24
+ description Unused
+ shutdown
+!
+interface GigabitEthernet0/1
+ description Uplink to ISP-R (Gig0/0/1)
+ switchport mode access
+!
+interface GigabitEthernet0/2
+ description Unused
+ shutdown
+!
+interface Vlan1
+ description ISP-SW Management SVI
+ ip address 203.0.113.2 255.255.255.0
+!
+ip default-gateway 203.0.113.1
+!
+banner motd ^C Authorized Access Only - ISP Public Switch ISP-SW ^C
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
