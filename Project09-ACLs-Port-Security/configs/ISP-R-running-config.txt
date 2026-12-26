@@ -1,0 +1,92 @@
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname ISP-R
+!
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description Public Internet DNS / Reachability Target
+ ip address 8.8.8.8 255.255.255.255
+!
+interface Loopback1
+ description Anti-Spoofing RFC1918 Test Source
+ ip address 10.99.99.1 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ description WAN Link to Edge-R1
+ ip address 209.165.200.225 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ description Public Internet LAN to ISP-SW
+ ip address 203.0.113.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ description Unused
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 209.165.201.0 255.255.255.248 209.165.200.226 
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^C *** ISP-R - External Public Internet Router *** ^C
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

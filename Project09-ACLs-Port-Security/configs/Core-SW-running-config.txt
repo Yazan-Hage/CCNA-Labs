@@ -1,0 +1,334 @@
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname CORE-SW
+!
+!
+enable secret 5 $1$mERr$5.a6P4JqbNiMX01usIfka/
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+username netadmin privilege 15 secret 5 $1$mERr$UD1uvekWLZuJYbrk3Hord0
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip ssh time-out 60
+no ip domain-lookup
+ip domain-name corp.local
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,99 priority 24576
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description OSPF Router-ID
+ ip address 2.2.2.2 255.255.255.255
+!
+interface FastEthernet0/1
+ description 802.1Q Pruned Trunks to ASW-1 and ASW-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/2
+ description 802.1Q Pruned Trunks to ASW-1 and ASW-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface FastEthernet0/3
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/4
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/5
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/6
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/7
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/8
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/9
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/10
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/11
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/13
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ description APP-SRV (Work Server)
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/22
+ description FIN-SRV (Finance ERP Server)
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/23
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description Unused Ports - Blackholed
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description Staff Gateway
+ mac-address 0030.f27c.d101
+ ip address 192.168.10.1 255.255.255.0
+ ip access-group STAFF_IN in
+!
+interface Vlan20
+ description Finance Gateway
+ mac-address 0030.f27c.d102
+ ip address 192.168.20.1 255.255.255.0
+ ip access-group FINANCE_IN in
+!
+interface Vlan30
+ description IT-Admin Gateway
+ mac-address 0030.f27c.d103
+ ip address 192.168.30.1 255.255.255.0
+!
+interface Vlan40
+ description Guest Gateway
+ mac-address 0030.f27c.d104
+ ip address 192.168.40.1 255.255.255.0
+ ip access-group GUEST_IN in
+!
+interface Vlan50
+ description Internal-Servers Gateway
+ mac-address 0030.f27c.d105
+ ip address 192.168.50.1 255.255.255.0
+!
+interface Vlan99
+ description Management Gateway
+ mac-address 0030.f27c.d106
+ ip address 192.168.99.1 255.255.255.0
+ ip access-group MGMT_OUT out
+!
+router ospf 10
+ router-id 2.2.2.2
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ auto-cost reference-bandwidth 10000
+ network 10.0.0.0 0.0.0.3 area 0
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ network 192.168.30.0 0.0.0.255 area 0
+ network 192.168.40.0 0.0.0.255 area 0
+ network 192.168.50.0 0.0.0.255 area 0
+ network 192.168.99.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended GUEST_IN
+ permit icmp 192.168.40.0 0.0.0.255 192.168.30.0 0.0.0.255 echo-reply
+ deny ip 192.168.40.0 0.0.0.255 192.168.0.0 0.0.255.255
+ deny ip 192.168.40.0 0.0.0.255 172.16.0.0 0.15.255.255
+ deny ip 192.168.40.0 0.0.0.255 10.0.0.0 0.255.255.255
+ permit udp 192.168.40.0 0.0.0.255 any eq domain
+ permit tcp 192.168.40.0 0.0.0.255 any eq www
+ permit tcp 192.168.40.0 0.0.0.255 any eq 443
+ deny ip any any
+ip access-list extended STAFF_IN
+ permit ip 192.168.10.0 0.0.0.255 host 192.168.50.10
+ deny ip 192.168.10.0 0.0.0.255 host 192.168.50.20
+ deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
+ deny ip 192.168.10.0 0.0.0.255 192.168.40.0 0.0.0.255
+ deny ip 192.168.10.0 0.0.0.255 192.168.99.0 0.0.0.255
+ permit icmp 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255 echo-reply
+ permit tcp 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255 established
+ deny ip 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip 192.168.10.0 0.0.0.255 any
+ip access-list extended FINANCE_IN
+ permit ip 192.168.20.0 0.0.0.255 host 192.168.50.20
+ deny ip 192.168.20.0 0.0.0.255 host 192.168.50.10
+ deny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
+ deny ip 192.168.20.0 0.0.0.255 192.168.40.0 0.0.0.255
+ deny ip 192.168.20.0 0.0.0.255 192.168.99.0 0.0.0.255
+ permit icmp 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255 echo-reply
+ permit tcp 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255 established
+ deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip 192.168.20.0 0.0.0.255 any
+ip access-list standard MGMT_OUT
+ permit 192.168.30.0 0.0.0.255
+ permit 192.168.99.0 0.0.0.255
+ deny any
+ip access-list standard ADMIN_VTY_ACL
+ permit 192.168.30.0 0.0.0.255
+ deny any
+!
+banner motd ^C *** CORE-SW - Authorized IT-Admin Access Only *** ^C
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ access-class ADMIN_VTY_ACL in
+ exec-timeout 5 0
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ access-class ADMIN_VTY_ACL in
+ exec-timeout 5 0
+ logging synchronous
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
